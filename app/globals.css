@@ -27,3 +27,33 @@
   background: #1d3557;
   border-radius: 9999px;
 }
+
+#qr-reader-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 260px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #060d19;
+}
+
+#qr-reader-container video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block;
+}
+
+#qr-reader-container canvas,
+#qr-reader-container img {
+  display: none !important;
+}
+
+/* Hide html5-qrcode's heavy shaded top/bottom/side bars if injected */
+#qr-reader-container > div {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+

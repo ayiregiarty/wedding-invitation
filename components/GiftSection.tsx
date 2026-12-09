@@ -1,17 +1,17 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Check, Copy, Gift } from "lucide-react";
+import { Check, ChevronDown, Copy, Eye, EyeOff, Gift } from "lucide-react";
 
 const ACCOUNTS = [
   {
     bank: "BCA (Bank Central Asia)",
-    number: "8820192834",
+    number: "6801038279",
     holder: "Eninta Berena",
   },
   {
-    bank: "Bank Mandiri",
-    number: "1240098127345",
+    bank: "BCA (Bank Central Asia)",
+    number: "4730416909",
     holder: "Lukas Tri Praptomo",
   },
 ];
@@ -19,7 +19,8 @@ const ACCOUNTS = [
 export function GiftSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
-  const [copiedBank, setCopiedBank] = useState<string | null>(null);
+  const [showAccounts, setShowAccounts] = useState(false);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -39,10 +40,10 @@ export function GiftSection() {
     return () => observer.disconnect();
   }, []);
 
-  const handleCopy = (label: string, text: string) => {
+  const handleCopy = (key: string, text: string) => {
     navigator.clipboard.writeText(text);
-    setCopiedBank(label);
-    setTimeout(() => setCopiedBank(null), 2200);
+    setCopiedKey(key);
+    setTimeout(() => setCopiedKey(null), 2200);
   };
 
   return (
@@ -78,59 +79,95 @@ export function GiftSection() {
           </h2>
           <p className="text-xs text-white/70 leading-relaxed mt-3 max-w-xs mx-auto">
             Your presence and prayers are the greatest gifts we could ask for. However,
-            should you wish to honor us with a token of love, you may do so below:
+            should you wish to honor us with a token of love, you may view our details
+            below:
           </p>
         </div>
 
-        {/* Bank Account Cards */}
-        <div className="space-y-3.5 text-left">
-          {ACCOUNTS.map((acc, idx) => {
-            const isCopied = copiedBank === acc.bank;
+        {/* Toggle Show / Hide Bank Details Button */}
+        <div
+          style={{ transitionDelay: "200ms" }}
+          className={`transition-all duration-1000 ease-out ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+          }`}
+        >
+          <button
+            type="button"
+            onClick={() => setShowAccounts((prev) => !prev)}
+            aria-expanded={showAccounts}
+            className="inline-flex items-center gap-2 bg-white text-[#08101e] hover:bg-white/90 text-xs font-semibold tracking-[0.2em] uppercase px-6 py-3 rounded-full transition-all duration-300 active:scale-95 cursor-pointer shadow-lg"
+          >
+            {showAccounts ? (
+              <>
+                <EyeOff className="w-3.5 h-3.5" />
+                Hide Account Details
+              </>
+            ) : (
+              <>
+                <Eye className="w-3.5 h-3.5" />
+                Show Account Details
+              </>
+            )}
+            <ChevronDown
+              className={`w-3.5 h-3.5 transition-transform duration-300 ${
+                showAccounts ? "rotate-180" : ""
+              }`}
+            />
+          </button>
+        </div>
 
-            return (
-              <div
-                key={acc.bank}
-                style={{ transitionDelay: `${idx * 180 + 250}ms` }}
-                className={`bg-gradient-to-br from-[#0e1d36]/95 to-[#08101e]/95 backdrop-blur-sm border border-white/15 hover:border-white/25 rounded-2xl p-5 flex items-center justify-between gap-3 transition-all duration-1000 ease-out ${
-                  isVisible
-                    ? "opacity-100 translate-y-0"
-                    : "opacity-0 translate-y-5"
-                }`}
-              >
-                <div className="space-y-1">
-                  <p className="text-[10px] tracking-[0.2em] uppercase text-white/60">
-                    {acc.bank}
-                  </p>
-                  <p className="font-mono text-base font-semibold tracking-wider text-white">
-                    {acc.number}
-                  </p>
-                  <p className="text-xs text-white/80">a.n. {acc.holder}</p>
-                </div>
+        {/* Collapsible Bank Account Cards */}
+        <div
+          className={`grid transition-all duration-500 ease-out ${
+            showAccounts
+              ? "grid-rows-[1fr] opacity-100 pt-1"
+              : "grid-rows-[0fr] opacity-0 pointer-events-none"
+          }`}
+        >
+          <div className="overflow-hidden space-y-3.5 text-left">
+            {ACCOUNTS.map((acc) => {
+              const isCopied = copiedKey === acc.number;
 
-                <button
-                  type="button"
-                  onClick={() => handleCopy(acc.bank, acc.number)}
-                  className={`shrink-0 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider px-3.5 py-2 rounded-lg transition-all duration-300 active:scale-95 cursor-pointer ${
-                    isCopied
-                      ? "bg-[#e8e3da] text-[#08101e] scale-105"
-                      : "bg-white text-[#08101e] hover:bg-white/90"
-                  }`}
+              return (
+                <div
+                  key={acc.number}
+                  className="bg-gradient-to-br from-[#0e1d36]/95 to-[#08101e]/95 backdrop-blur-sm border border-white/15 hover:border-white/25 rounded-2xl p-5 flex items-center justify-between gap-3 transition-colors duration-300"
                 >
-                  {isCopied ? (
-                    <>
-                      <Check className="w-3.5 h-3.5" />
-                      Copied
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" />
-                      Copy
-                    </>
-                  )}
-                </button>
-              </div>
-            );
-          })}
+                  <div className="space-y-1">
+                    <p className="text-[10px] tracking-[0.2em] uppercase text-white/60">
+                      {acc.bank}
+                    </p>
+                    <p className="font-mono text-base font-semibold tracking-wider text-white">
+                      {acc.number}
+                    </p>
+                    <p className="text-xs text-white/80">a.n. {acc.holder}</p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(acc.number, acc.number)}
+                    className={`shrink-0 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider px-3.5 py-2 rounded-lg transition-all duration-300 active:scale-95 cursor-pointer ${
+                      isCopied
+                        ? "bg-[#e8e3da] text-[#08101e] scale-105"
+                        : "bg-white text-[#08101e] hover:bg-white/90"
+                    }`}
+                  >
+                    {isCopied ? (
+                      <>
+                        <Check className="w-3.5 h-3.5" />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" />
+                        Copy
+                      </>
+                    )}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

@@ -6,12 +6,12 @@ export function FooterSection() {
   return (
     <footer className="relative px-6 py-16 bg-[#04070d] text-center border-t border-white/10 overflow-hidden">
       <div
-        className="absolute inset-0 bg-cover bg-center "
+        className="absolute inset-0 bg-cover bg-center opacity-20"
         style={{
           backgroundImage: `url('/images/background-3.jpg')`,
         }}
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#04070d] via-[#04070d]/85 to-[#060b14]" />
+      <div className="absolute inset-0 " />
 
       <div className="relative z-10 space-y-3">
         <p className="text-[10px] tracking-[0.3em] uppercase text-white/60">

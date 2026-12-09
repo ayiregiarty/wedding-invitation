@@ -27,7 +27,7 @@ export function EnvelopeOverlay({
     >
       <video
         ref={videoRef}
-        src="/images/opening-envelope.mp4"
+        src="/images/opening-envelope-2.mp4"
         playsInline
         muted
         preload="auto"

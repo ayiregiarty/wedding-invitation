@@ -72,7 +72,7 @@ export function CountdownSection() {
       </div>
 
       <a
-        href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=The+Wedding+of+Eninta+%26+Lukas&dates=20270123T020000Z/20270123T080000Z&details=We+are+getting+married!&location=Grand+Ballroom+Hotel+Jakarta"
+        href="https://calendar.google.com/calendar/u/0/r/eventedit?text=The+Wedding+of+Eninta+%26+Lukas&dates=20270123T020000Z/20270123T080000Z&details=We+are+getting+married!&location=Remaja+Kuring+Serpong"
         target="_blank"
         rel="noopener noreferrer"
         className="inline-flex items-center gap-2 bg-white text-[#08101e] hover:bg-white/90 text-xs font-semibold tracking-[0.2em] uppercase px-6 py-3.5 rounded-full transition shadow-md"
