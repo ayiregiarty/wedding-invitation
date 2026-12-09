@@ -11,11 +11,23 @@ import { RsvpSection } from "./RSVPSection";
 import { GreetingsSection } from "./GreetingSection";
 import { FooterSection } from "./FooterSection";
 import { GallerySection } from "./GallerySection";
+import {
+  BackgroundMusic,
+  type BackgroundMusicHandle,
+} from "./BackgroundMusic";
 
 export default function WeddingInvitation() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [envelopeState, setEnvelopeState] = useState<"closed" | "opening" | "opened">("closed");
+  const musicRef = useRef<BackgroundMusicHandle | null>(null);
+  const [envelopeState, setEnvelopeState] = useState<
+    "closed" | "opening" | "opened"
+  >("closed");
   const [showContent, setShowContent] = useState(false);
+
+  const revealInvitationAndMusic = () => {
+    setShowContent(true);
+    musicRef.current?.play();
+  };
 
   const handleOpenEnvelope = () => {
     if (envelopeState !== "closed") return;
@@ -25,24 +37,30 @@ export default function WeddingInvitation() {
       videoRef.current.currentTime = 0;
       videoRef.current.play().catch(() => {
         setEnvelopeState("opened");
-        setShowContent(true);
+        revealInvitationAndMusic();
       });
+    } else {
+      setEnvelopeState("opened");
+      revealInvitationAndMusic();
     }
   };
 
   const handleTimeUpdate = () => {
     if (!videoRef.current) return;
-    if (videoRef.current.currentTime >= 3.4 && !showContent) {
-      setShowContent(true);
+    if (videoRef.current.currentTime >= 3.0 && !showContent) {
+      revealInvitationAndMusic();
     }
   };
 
   const handleVideoEnded = () => {
     setEnvelopeState("opened");
-    setShowContent(true);
+    if (!showContent) {
+      revealInvitationAndMusic();
+    }
   };
 
   const handleReplayEnvelope = () => {
+    musicRef.current?.pause();
     setShowContent(false);
     setEnvelopeState("closed");
     if (videoRef.current) {
@@ -88,6 +106,8 @@ export default function WeddingInvitation() {
           <GreetingsSection />
           <FooterSection />
         </div>
+
+        <BackgroundMusic ref={musicRef} src="/audio/bensound-love.mp3" volume={0.3} />
       </main>
     </div>
   );

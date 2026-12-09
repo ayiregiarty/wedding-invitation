@@ -12,21 +12,27 @@ interface GalleryPhoto {
 
 const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
-    src: "/images/background-3.jpg",
+    src: "/images/gallery/background-3.jpg",
     alt: "Eninta and Lukas pre-wedding portrait",
-    caption: "Eninta & Lukas — 2027",
+    caption: "From this love, we step into our forever",
     tilt: "-rotate-1",
   },
   {
-    src: "/images/background-1.jpg",
+    src: "/images/gallery/background-4.jpg",
+    alt: "Eninta and Lukas pre-wedding portrait",
+    caption: "Side by side, today, tomorrow, and always",
+    tilt: "-rotate-1",
+  },
+  {
+    src: "/images/gallery/background-1.jpg",
     alt: "Pre-wedding moment at the venue",
-    caption: "Where our story continues",
+    caption: "Through every season, I will be right here beside you",
     tilt: "rotate-1",
   },
   {
-    src: "/images/background-2.jpg",
+    src: "/images/gallery/background-2.jpg",
     alt: "Candid moment together",
-    caption: "Counting down to January 23",
+    caption: "In your eyes, I found my home",
     tilt: "-rotate-1",
   },
 ];
@@ -66,7 +72,7 @@ export function GallerySection() {
           type="button"
           onClick={() => setIsLightboxOpen(true)}
           aria-label={`View larger: ${currentPhoto.caption}`}
-          className={`w-full bg-[#f4efe6] p-3 pb-10 rounded-sm shadow-[0_20px_45px_rgba(0,0,0,0.75)] transition-all duration-500 ease-out cursor-pointer group ${currentPhoto.tilt}`}
+          className={`w-full bg-[#f4efe6] p-3 pb-7 rounded-sm shadow-[0_20px_45px_rgba(0,0,0,0.75)] transition-all duration-500 ease-out cursor-pointer group ${currentPhoto.tilt}`}
         >
           <div className="aspect-[4/5] w-full overflow-hidden bg-[#122136]">
             <img
@@ -76,7 +82,7 @@ export function GallerySection() {
               className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
             />
           </div>
-          <p className="font-script-editorial text-2xl text-[#08101e] mt-3 leading-none">
+          <p className="font-serif-editorial italic text-xs text-[#08101e]/90 mt-3.5 px-2 leading-snug tracking-wide text-center">
             {currentPhoto.caption}
           </p>
         </button>
@@ -141,13 +147,13 @@ export function GallerySection() {
               <X className="w-4 h-4" />
             </button>
 
-            <div className="bg-[#f4efe6] p-3 pb-8 rounded-sm">
+            <div className="bg-[#f4efe6] p-3 pb-7 rounded-sm">
               <img
                 src={currentPhoto.src}
                 alt={currentPhoto.alt}
                 className="w-full max-h-[68dvh] object-contain bg-[#050911]"
               />
-              <p className="font-script-editorial text-2xl text-center text-[#08101e] mt-3">
+              <p className="font-serif-editorial italic text-sm text-center text-[#08101e]/90 mt-3.5 px-3 leading-snug tracking-wide">
                 {currentPhoto.caption}
               </p>
             </div>
